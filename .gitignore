@@ -1,0 +1,13 @@
+# 程序运行后自动生成的本地配置：含你的 HF token 和下载路径
+# 绝对不要提交 —— 一旦进了公开仓库，token 就等于公开了
+hf_dl_config.json
+
+__pycache__/
+*.pyc
+*.pyo
+
+# 下载产物
+*.safetensors
+*.gguf
+*.bin
+*.part
