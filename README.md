@@ -50,7 +50,7 @@ python -m pip install requests
 
 ### 2. 运行
 
-**方式一：双击** `启动下载器.bat`
+**方式一：双击** `start-downloader.bat`
 
 **方式二：命令行**
 
@@ -118,10 +118,10 @@ $env:HTTPS_PROXY="http://127.0.0.1:7890"
 
 Windows 下下载大文件时，写入会先占据空间，资源管理器显示的大小会提前跳到接近完整大小，看起来像卡住了，其实还在写。
 
-`下载进度.py` 用 `GetCompressedFileSizeW` 读**磁盘真实分配字节数**（sparse 文件也准），并采样 6 秒算出真实速度与剩余时间：
+`download_progress.py` 用 `GetCompressedFileSizeW` 读**磁盘真实分配字节数**（sparse 文件也准），并采样 6 秒算出真实速度与剩余时间：
 
 ```bash
-python 下载进度.py "D:\下载目录\某仓库"
+python download_progress.py "D:\下载目录\某仓库"
 ```
 
 不带参数时，默认看 `~/Downloads/HuggingFace` 下的仓库（只有一个会自动选中，多个会列出来让你挑）。
@@ -150,13 +150,15 @@ python 下载进度.py "D:\下载目录\某仓库"
 
 ```
 hf_dl.py                       主程序（GUI + 下载引擎）
-下载进度.py                     真实进度查看器
-启动下载器.bat                  双击启动
-查看下载进度.bat                双击看进度
+download_progress.py           真实进度查看器
+start-downloader.bat           双击启动
+check-progress.bat             双击看进度
 hf_dl_config.example.json      配置模板（无 token）
 ```
 
 首次运行会生成 `hf_dl_config.json` 记住上次填的内容（已在 `.gitignore` 里）。
+
+> **为什么文件名和 bat 提示都是英文？** 因为 `.bat` 由 Windows 按本机代码页（中文系统是 GBK）解释，一旦文件被转成 UTF-8，双击就是乱码。所以启动脚本刻意保持纯 ASCII——中文说明全在 README 里，不放进 bat。
 
 ---
 
