@@ -1,0 +1,12 @@
+{
+  "repo": "Qwen/Qwen2.5-7B-Instruct",
+  "repo_type": "模型",
+  "revision": "main",
+  "mirror": "hf-mirror 国内镜像（推荐）",
+  "dir": "",
+  "file_workers": "4",
+  "threads": "8",
+  "include": "",
+  "exclude": "",
+  "token": ""
+}
